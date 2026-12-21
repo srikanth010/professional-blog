@@ -60,14 +60,14 @@ Maximum content width: `max-w-5xl` (64rem / 1024px). Applied to section content 
 
 ## Motion
 
-Almost none, on purpose. No scroll-reveal fade-ins, marquees or hover scaling. The only animation is the 150ms opacity swap of the centre logo in the About bento, disabled under `prefers-reduced-motion`.
+None, on purpose. No scroll-reveal fade-ins, marquees or hover scaling; only CSS colour transitions on hover/focus, which `prefers-reduced-motion` shortens to near zero.
 
 ## Components
 
 - **Buttons:** primary is `rounded-md bg-accent text-background`; secondary is an underlined text link.
 - **Inputs:** `rounded-md border-card-border bg-card`, border turns accent on focus. Visible labels, no fake placeholders.
-- **Tiles (About bento):** `rounded-lg border-card-border bg-card`, border goes accent/50 on hover or focus. Keyboard accessible (`tabIndex`, Enter/Space).
-- **Experience:** a list, not cards. Mono date column on the left, role · company, description, tags.
+- **About:** three short prose paragraphs on the left, a `rounded-lg bg-card` facts list (`dl`) on the right.
+- **Experience:** a list, not cards. Left column has the company logo on an off-white `#f4f2ec` box (`h-16 w-32`, contained, so wide logos fit) and the mono date; right column has role · company, description, tags.
 - **Nav:** solid top bar with a bottom border. Name on the left (hidden on mobile), links on the right, active link underlined in accent.
 
 ## Accessibility

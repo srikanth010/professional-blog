@@ -32,7 +32,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-card-border bg-background/95">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-card-border bg-background">
       <nav className="section flex h-16 items-center justify-between gap-4">
         <a href="#home" className="hidden font-serif text-xl sm:block">
           Srikanth Kanteti

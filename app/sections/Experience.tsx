@@ -1,6 +1,9 @@
+import Image from "next/image";
+
 const experiences = [
   {
     company: "Wyndham Hotels & Resorts",
+    logo: "/assets/wyndham.png",
     role: "Sr. AEM Tech Lead",
     period: "Apr 2022 – now",
     description:
@@ -9,6 +12,7 @@ const experiences = [
   },
   {
     company: "East West Bank",
+    logo: "/assets/ewb.png",
     role: "Sr. Applications / AEM Developer",
     period: "Mar 2021 – Apr 2022",
     description:
@@ -17,6 +21,7 @@ const experiences = [
   },
   {
     company: "MAARK",
+    logo: "/assets/maark.png",
     role: "AEM Developer",
     period: "Dec 2019 – Feb 2021",
     description:
@@ -25,6 +30,7 @@ const experiences = [
   },
   {
     company: "Cisco",
+    logo: "/assets/cisco.png",
     role: "AEM Developer (contract)",
     period: "Dec 2018 – Dec 2019",
     description:
@@ -44,9 +50,21 @@ export function Experience() {
         {experiences.map((exp) => (
           <li
             key={exp.company}
-            className="grid gap-2 border-b border-card-border py-8 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-8"
+            className="grid gap-4 border-b border-card-border py-8 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-8"
           >
-            <p className="font-mono text-sm text-muted sm:pt-1">{exp.period}</p>
+            <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
+              {/* Logos sit on off-white because several are dark marks that vanish on the dark page. */}
+              <div className="h-16 w-32 shrink-0 rounded-md bg-[#f4f2ec] p-1.5">
+                <Image
+                  src={exp.logo}
+                  alt={`${exp.company} logo`}
+                  width={240}
+                  height={104}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <p className="font-mono text-sm text-muted">{exp.period}</p>
+            </div>
             <div>
               <h3 className="text-lg font-semibold">
                 {exp.role}
