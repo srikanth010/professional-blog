@@ -61,6 +61,16 @@ export default function CareerChat({ inline }: CareerChatProps) {
     const ws = wsRef.current;
 
     let accumulated = '';
+    let settled = false;
+    const finish = (content: string) => {
+      if (settled) return;
+      settled = true;
+      setMessages((prev) => [...prev, { role: 'assistant', content }]);
+      setStreamingContent('');
+      setIsLoading(false);
+    };
+    const offline =
+      "The chat is offline right now. Please try again later, or use the contact form below.";
 
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
@@ -70,23 +80,17 @@ export default function CareerChat({ inline }: CareerChatProps) {
         setStreamingContent(accumulated);
         setIsLoading(false); // Hide spinner once first token arrives
       } else if (data.done) {
-        setMessages((prev) => [...prev, { role: 'assistant', content: accumulated }]);
-        setStreamingContent('');
-        setIsLoading(false);
+        finish(accumulated);
       } else if (data.error) {
-        setMessages((prev) => [...prev, { role: 'assistant', content: `Error: ${data.error}` }]);
-        setStreamingContent('');
-        setIsLoading(false);
+        finish(`Sorry, something went wrong on my end (${data.error}). Please try again.`);
       }
     };
 
-    ws.onerror = () => {
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: 'Connection error. Please try again.' },
-      ]);
-      setStreamingContent('');
-      setIsLoading(false);
+    // A socket that drops mid-answer only fires onclose, so both paths end the pending reply.
+    ws.onerror = () => finish(accumulated || offline);
+    ws.onclose = () => {
+      wsRef.current = null;
+      finish(accumulated || offline);
     };
 
     const send = () =>
@@ -112,7 +116,7 @@ export default function CareerChat({ inline }: CareerChatProps) {
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {messages.length === 0 ? (
-          <div className="flex h-full min-h-[200px] flex-col justify-end gap-3">
+          <div className="flex h-full min-h-[120px] flex-col justify-end gap-3">
             <p className="text-sm text-muted">Try one of these, or type your own question.</p>
             <div className="flex flex-wrap gap-2">
               {quickPrompts.map((prompt) => (
@@ -184,7 +188,7 @@ export default function CareerChat({ inline }: CareerChatProps) {
 
   if (inline) {
     return (
-      <section className="flex h-[440px] w-full flex-col overflow-hidden rounded-lg border border-card-border bg-card">
+      <section className="flex h-[340px] w-full flex-col overflow-hidden rounded-lg border border-card-border bg-card">
         {chatBody}
       </section>
     );

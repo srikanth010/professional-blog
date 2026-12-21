@@ -33,11 +33,11 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-card-border bg-background/95">
-      <nav className="section flex h-14 items-center justify-between gap-4">
-        <a href="#home" className="hidden font-serif text-lg sm:block">
+      <nav className="section flex h-16 items-center justify-between gap-4">
+        <a href="#home" className="hidden font-serif text-xl sm:block">
           Srikanth Kanteti
         </a>
-        <ul className="flex w-full items-center justify-between gap-1 text-sm sm:w-auto sm:gap-6">
+        <ul className="flex w-full items-center justify-between gap-1 text-sm sm:w-auto sm:gap-7 sm:text-base">
           {navItems.map((item) => {
             const isActive = active === item.href.slice(1);
             return (

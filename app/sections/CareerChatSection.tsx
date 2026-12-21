@@ -16,8 +16,8 @@ export function CareerChatSection() {
           <source src="/avatar.mp4" type="video/mp4" />
         </video>
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl">Ask about my work</h2>
-          <p className="mt-1 text-sm text-muted">
+          <h2 className="font-serif text-3xl sm:text-4xl">Ask about my work</h2>
+          <p className="mt-2 text-muted">
             An LLM-backed chat I set up for this site. Fine for quick
             questions; for anything important, email me.
           </p>
