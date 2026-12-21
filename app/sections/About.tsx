@@ -13,23 +13,23 @@ const COMPANIES: Record<
 > = {
   aem: {
     src: "/assets/wyndham.png",
-    name: "Wyndham Hotel Group",
-    caption: "AEM as a Cloud Service at global scale",
+    name: "Wyndham Hotels & Resorts",
+    caption: "AEM as a Cloud Service, 50+ brand locales",
   },
   work: {
     src: "/assets/maark.png",
-    name: "Maark",
-    caption: "Product engineering & delivery",
+    name: "MAARK",
+    caption: "Agency work across several clients",
   },
   location: {
     src: "/assets/ewb.png",
-    name: "East West Bancorp",
-    caption: "Enterprise content platform",
+    name: "East West Bank",
+    caption: "Banking sites on AEM 6.5",
   },
   mindset: {
     src: "/assets/cisco.png",
     name: "Cisco",
-    caption: "Large-scale authoring migrations",
+    caption: "Site migrations on cisco.com",
   },
   default: {
     src: "/assets/skillvoice.png",
@@ -38,17 +38,10 @@ const COMPANIES: Record<
   },
 };
 
-const tileBase =
-  "rounded-2xl border p-5 transition-colors duration-200 hover:border-violet-400/40";
-const tileBg = {
-  borderColor: "var(--card-border)",
-  background:
-    "linear-gradient(to bottom right, var(--card), var(--card-border))",
-} as React.CSSProperties;
+const tile =
+  "rounded-lg border border-card-border bg-card p-5 transition-colors duration-200 hover:border-accent/50 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-// Reusable light surface so every brand mark reads consistently on the dark
-// theme — fixes dark logos (EWB) vanishing and baked-tile logos (Wyndham)
-// clashing with transparent ones.
+// Logos sit on white because several are dark marks that disappear on the dark page.
 function LogoSurface({
   src,
   alt,
@@ -66,7 +59,7 @@ function LogoSurface({
 }) {
   return (
     <div
-      className={`flex items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-gradient-to-br from-white to-zinc-100 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}
+      className={`flex items-center justify-center overflow-hidden rounded-md bg-[#f4f2ec] p-5 ${className}`}
     >
       <Image
         src={src}
@@ -101,40 +94,21 @@ export function About() {
     role: "button" as const,
   });
 
-  const focusRing =
-    "outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
   return (
-    <section
-      id="about"
-      className="mx-auto max-w-5xl px-4 pb-32 pt-0"
-      style={{ scrollMarginTop: "120px" }}
-    >
-      <div className="mb-10 text-center">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-          A little <span className="accent-text">about me</span>
-        </h2>
-      </div>
+    <section id="about" className="section scroll-mt-20 pb-24">
+      <h2 className="mb-8 border-t border-card-border pt-10 font-serif text-3xl sm:text-4xl">
+        About
+      </h2>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:grid-rows-[9rem_auto_9rem]">
-        {/* Name / role tile — mobile only */}
-        <article
-          className="col-span-1 row-span-1 rounded-2xl border p-6 md:hidden"
-          style={tileBg}
-        >
-          <p className="text-xs uppercase tracking-[0.2em] text-violet-300">
-            Profile
-          </p>
-          <h3 className="mt-2 text-2xl font-black leading-tight">
-            Srikanth Kanteti
-          </h3>
-          <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-            Sr. AEM Tech Lead • builder at heart
-          </p>
+        {/* Name tile, mobile only */}
+        <article className="rounded-lg border border-card-border bg-card p-5 md:hidden">
+          <h3 className="font-serif text-2xl leading-tight">Srikanth Kanteti</h3>
+          <p className="mt-2 text-xs text-muted">Sr. AEM Tech Lead at Wyndham</p>
         </article>
 
-        {/* Mobile center logo */}
-        <article className="overflow-hidden rounded-2xl border md:hidden" style={{ borderColor: "var(--card-border)" }}>
+        {/* Logo tile, mobile only */}
+        <article className="overflow-hidden rounded-lg border border-card-border md:hidden">
           <LogoSurface
             src={current.src}
             alt={current.name}
@@ -143,86 +117,44 @@ export function About() {
           />
         </article>
 
-        {/* Name / role tile — desktop */}
-        <article
-          className="col-span-1 row-span-1 hidden rounded-2xl border p-7 md:flex"
-          style={tileBg}
-        >
-          <div className="flex w-full flex-col justify-center text-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-violet-300">
-              Profile
-            </p>
-            <h3 className="mt-2 text-3xl font-black leading-tight">
-              Srikanth Kanteti
-            </h3>
-            <p
-              className="mt-2 text-[10px] uppercase tracking-[0.18em]"
-              style={{ color: "var(--muted)" }}
-            >
-              Sr. AEM Tech Lead • builder at heart
-            </p>
-          </div>
+        {/* Name tile, desktop */}
+        <article className="hidden flex-col justify-center rounded-lg border border-card-border bg-card p-6 md:flex">
+          <h3 className="font-serif text-3xl leading-tight">Srikanth Kanteti</h3>
+          <p className="mt-2 font-mono text-xs text-muted">
+            Sr. AEM Tech Lead at Wyndham
+          </p>
         </article>
 
-        {/* AEM Expertise tile */}
         <article
           {...interactiveProps("aem")}
-          className={`${tileBase} col-span-2 row-span-1 ${focusRing}`}
-          style={tileBg}
+          className={`${tile} col-span-2 row-span-1`}
         >
-          <h3
-            className="text-sm font-bold uppercase tracking-wide"
-            style={{ color: "var(--foreground)" }}
-          >
-            AEM Architecture
-          </h3>
-          <p
-            className="mt-2 text-xs leading-relaxed sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
-            I&apos;ve spent a good part of my career shaping AEM as a Cloud Service
-            platforms, from MSM and Live Copy across 50+ locales to Dispatcher
-            caching, OSGi services, and authoring setups that are easier for
-            global teams to work with.
+          <h3 className="font-semibold">AEM</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Most of my career has been AEM as a Cloud Service: MSM and Live
+            Copy across 50+ locales, Dispatcher caching, OSGi services, and
+            authoring setups that global teams can actually work with.
           </p>
         </article>
 
-        {/* Tech Craft tile */}
         <article
           {...interactiveProps("work")}
-          className={`${tileBase} col-span-1 row-span-2 md:col-start-3 md:row-start-2 ${focusRing}`}
-          style={tileBg}
+          className={`${tile} col-span-1 row-span-2 md:col-start-3 md:row-start-2`}
         >
-          <h3 className="text-sm font-bold">AI Delivery</h3>
-          <p
-            className="mt-2 text-xs leading-relaxed sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
-            I like building practical tools around React, Next.js, and GraphQL,
-            especially when they help content teams move faster. I&apos;m also
-            exploring how LLMs and MCP can fit naturally into real workflows.
+          <h3 className="font-semibold">Outside AEM</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            I build small tools with React, Next.js and GraphQL, mostly to save
+            content teams time. Lately I&apos;ve been trying LLMs and MCP on
+            side projects, including the chat at the top of this page.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {["AEM", "React", "TypeScript", "GraphQL", "LLMs", "MCP"].map((t) => (
-              <span
-                key={t}
-                className="rounded-full border px-2 py-1 text-[10px]"
-                style={{
-                  borderColor: "rgba(255,255,255,0.15)",
-                  color: "var(--muted)",
-                }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          <p className="mt-4 font-mono text-xs text-muted">
+            React · TypeScript · GraphQL · LLMs · MCP
+          </p>
         </article>
 
-        {/* Location tile — logo */}
         <article
           {...interactiveProps("location")}
-          className={`col-span-1 row-span-1 h-full min-h-36 overflow-hidden rounded-2xl border transition-colors duration-200 hover:border-violet-400/40 ${focusRing}`}
-          style={{ borderColor: "var(--card-border)" }}
+          className={`${tile} col-span-1 row-span-1 h-full min-h-36 overflow-hidden p-0`}
         >
           <LogoSurface
             src={COMPANIES.location.src}
@@ -233,21 +165,15 @@ export function About() {
           />
         </article>
 
-        {/* Mindset tile */}
         <article
           {...interactiveProps("mindset")}
-          className={`${tileBase} col-span-1 row-span-2 md:col-start-1 md:row-start-2 ${focusRing}`}
-          style={tileBg}
+          className={`${tile} col-span-1 row-span-2 md:col-start-1 md:row-start-2`}
         >
-          <h3 className="text-sm font-bold">Mindset</h3>
-          <p
-            className="mt-2 text-xs leading-relaxed sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
-            I value steady delivery, clear decisions, and architecture that
-            holds up in the real world. Most of my work has been about moving
-            teams from older AEM setups to AEMaaCS without making life harder
-            for editors or engineers.
+          <h3 className="font-semibold">How I work</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            I&apos;d rather ship steady, boring releases than clever ones. A lot
+            of my work has been moving teams from older AEM versions to AEMaaCS
+            without making life harder for editors or engineers.
           </p>
           <LogoSurface
             src={COMPANIES.mindset.src}
@@ -257,22 +183,15 @@ export function About() {
           />
         </article>
 
-        {/* Animated center logo — desktop only */}
-        <article
-          className="relative col-start-2 row-start-2 hidden aspect-square overflow-hidden rounded-2xl border md:block"
-          style={tileBg}
-        >
+        {/* Center logo, swaps with the hovered tile; desktop only */}
+        <article className="relative col-start-2 row-start-2 hidden aspect-square overflow-hidden rounded-lg border border-card-border bg-card md:block">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.src}
-              initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.02 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 220, damping: 26 }
-              }
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
               className="absolute inset-0 flex flex-col p-3"
             >
               <LogoSurface
@@ -284,13 +203,8 @@ export function About() {
                 priority
               />
               <div className="px-1 pt-3 text-center">
-                <p className="text-xs font-semibold leading-tight">
-                  {current.name}
-                </p>
-                <p
-                  className="mt-0.5 text-[10px] leading-tight"
-                  style={{ color: "var(--muted)" }}
-                >
+                <p className="text-xs font-semibold leading-tight">{current.name}</p>
+                <p className="mt-0.5 text-[11px] leading-tight text-muted">
                   {current.caption}
                 </p>
               </div>

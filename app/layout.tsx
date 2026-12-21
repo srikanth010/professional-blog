@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import InteractiveDotBackground from "@/components/InteractiveDotBackground";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "Srikanth Kanteti | Sr. AEM Tech Lead",
   description:
-    "7+ years architecting enterprise AEM platforms for Global 500 companies. Sr. AEM Tech Lead specializing in headless CMS, AEMaaCS migrations, and scalable digital experiences.",
+    "Srikanth Kanteti is an AEM tech lead at Wyndham Hotels & Resorts. He has worked on Adobe Experience Manager since 2018 at Cisco, MAARK, and East West Bank.",
 };
 
 export default function RootLayout({
@@ -27,12 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${plexSans.variable} ${plexMono.variable} ${fraunces.variable}`}
     >
-      <body style={{ fontFamily: "var(--font-sans)" }}>
-        <InteractiveDotBackground />
-        {children}
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

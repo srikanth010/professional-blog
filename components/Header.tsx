@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 const navItems = [
   { href: "#home", label: "Home" },
@@ -33,40 +32,29 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 py-6">
-      <nav className="section">
-        <div
-          className="mx-auto flex h-14 max-w-fit items-center gap-1 rounded-full glass-strong px-6 shadow-xl shadow-black/30"
-        >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-card-border bg-background/95">
+      <nav className="section flex h-16 items-center justify-between gap-4">
+        <a href="#home" className="hidden font-serif text-xl sm:block">
+          Srikanth Kanteti
+        </a>
+        <ul className="flex w-full items-center justify-between gap-1 text-sm sm:w-auto sm:gap-7 sm:text-base">
           {navItems.map((item) => {
-            const id = item.href.replace("#", "");
-            const isActive = active === id;
+            const isActive = active === item.href.slice(1);
             return (
-              <a
-                key={item.href}
-                href={item.href}
-                className="relative rounded-full px-4 py-2.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                style={{
-                  color: isActive ? "var(--foreground)" : "var(--muted)",
-                }}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-indicator"
-                    className="absolute inset-0 rounded-full"
-                    style={{
-                      background: "var(--accent)",
-                      opacity: 0.12,
-                      border: "1px solid var(--accent)",
-                    }}
-                    transition={{ type: "spring", bounce: 0.15, duration: 0.6 }}
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
-              </a>
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`block py-3 underline-offset-[6px] transition-colors hover:text-foreground ${
+                    isActive ? "text-foreground underline decoration-accent" : "text-muted"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </nav>
     </header>
   );
