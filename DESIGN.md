@@ -2,61 +2,23 @@
 
 ## Color
 
-### Palette
-
-**Dark theme** (OKLCH-equivalent hex values):
-
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--background` | `#0a0a0f` | Page background, body ink |
-| `--foreground` | `#e4e4e7` | Primary text, headings |
-| `--muted` | `#a1a1aa` | Secondary text, descriptions |
-| `--accent` | `#8b5cf6` | Brand color, interactive highlights |
-| `--accent-hover` | `#a78bfa` | Hover state accent (lighter) |
-| `--card` | `#18181b` | Card/surface backgrounds |
-| `--card-border` | `#27272a` | Border color, dividers |
+| `--background` | `#121211` | Page background (warm charcoal) |
+| `--foreground` | `#ebe9e3` | Primary text, headings |
+| `--muted` | `#a3a097` | Secondary text |
+| `--accent` | `#e2a04a` | Primary buttons, active nav underline, focus ring |
+| `--card` | `#1a1a18` | Tiles, inputs, chat panel |
+| `--card-border` | `#2c2b28` | Borders and section rules |
 
-**Accessibility:**
-- Foreground on Background: 15.57:1 ✓ WCAG AAA
-- Muted on Background: 7.71:1 ✓ WCAG AA
-- Accent on Background: 4.66:1 ✓ WCAG AA (minimum)
-
-### Strategy
-
-**Committed dark + accent-forward.** The dark background (`#0a0a0f`) is not the AI default cream/sand; it's an intentional choice for a technical portfolio targeting late-night readers and developers. The purple accent (`#8b5cf6`) carries the brand energy and appears on CTAs, highlights, and interactive states.
-
-**Avoid:** Warm-tinted neutrals, tinted card backgrounds (use the solid dark theme), or additional saturated hues competing with the accent.
+**Strategy:** warm neutrals plus one amber accent, used sparingly. No gradients, blur blobs, glass effects or extra hues. Logos sit on an off-white `#f4f2ec` surface because several are dark marks.
 
 ## Typography
 
-### Typeface
-
-**Geist** (system-fallback stack for production):
-```
---font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
---font-mono: "Geist Mono", "Fira Code", "Cascadia Code", monospace;
-```
-
-**Rationale:** Geist is modern, humanist geometric sans-serif with excellent screen rendering and a tech-forward feel aligned with the brand.
-
-### Scale
-
-| Usage | Size | Weight | Line Height | Letter Spacing |
-|-------|------|--------|-------------|-----------------|
-| Hero Heading (h1) | 4xl–7xl (clamp) | 700 | 1.2 | -0.04em |
-| Section Heading (h2) | 3xl–6xl (clamp) | 700 | 1.2 | -0.02em |
-| Subheading (h3) | 1.25rem–1.875rem | 600 | 1.3 | 0 |
-| Body | 1rem | 400 | 1.5–1.6 | 0 |
-| Small / Label | 0.875rem–1rem | 600 | 1.5 | 0 |
-| Mono (code) | 0.875rem | 400 | 1.5 | 0 |
-
-**Hierarchy:** 1.25× ratio between steps. Weight contrast (700 headings vs. 400 body) creates visual separation without size alone.
-
-**Rules:**
-- No all-caps body copy.
-- Headings use `text-wrap: balance` for even line breaks.
-- Body prose uses `text-wrap: pretty` to reduce widows.
-- Hero heading max clamp: `clamp(2rem, 8vw, 7rem)`.
+- **Headings:** Fraunces (serif), `font-serif`. Section headings are left-aligned, `text-3xl sm:text-4xl`, sitting under a thin top rule. No eyebrow labels, no accent-coloured words.
+- **Body:** IBM Plex Sans, `font-sans`.
+- **Meta (dates, tags, role line):** IBM Plex Mono, `font-mono`. Tags are plain text joined with ` · `, not pills.
+- No all-caps labels or wide letter-spacing.
 
 ## Layout
 
@@ -98,102 +60,15 @@ Maximum content width: `max-w-5xl` (64rem / 1024px). Applied to section content 
 
 ## Motion
 
-### Easing
-
-**Default:** `cubic-bezier(0.16, 1, 0.3, 1)` (expo ease-out). No bounce, no elastic.
-
-**Applied to:**
-- All Framer Motion transitions (entrance, exit, state changes)
-- CSS transitions (hover, focus)
-
-### Duration
-
-- **Micro interactions** (focus ring, color change): 200ms
-- **Component entrance** (card appears): 400–500ms
-- **Page transitions** (scroll reveal): 500–600ms
-- **Reduced motion:** 0ms (disabled) when `@media (prefers-reduced-motion: reduce)` is active
-
-### Practices
-
-- **Entrance animations** fade and translate together (opacity + Y offset).
-- **Hover animations** use scale or color transitions (no layout shift).
-- **Scroll-triggered reveals** use `whileInView` with `once: true` (fire once, not every scroll).
-- **All animations** check `useReducedMotion()` hook and disable timing when user prefers reduced motion.
+Almost none, on purpose. No scroll-reveal fade-ins, marquees or hover scaling. The only animation is the 150ms opacity swap of the centre logo in the About bento, disabled under `prefers-reduced-motion`.
 
 ## Components
 
-### Buttons
-
-**Primary CTA:**
-- Background: `var(--accent)`
-- Color: white
-- Padding: `py-4 px-6` (form button larger)
-- Border radius: `rounded-xl` (12px)
-- Transition: `hover:opacity-90`
-- Focus: `focus-visible:ring-2 focus-visible:ring-offset-2`
-
-**Secondary/Link:**
-- Color: `var(--accent)` or `var(--foreground)`
-- No background
-- Underline on hover
-- Border-bottom: 1px solid on focus
-
-### Form Inputs
-
-**Text, Email, Textarea:**
-- Background: `var(--card)`
-- Border: 1px `var(--card-border)`
-- Color: `var(--foreground)`
-- Border-radius: `rounded-xl`
-- Focus: Ring `2px var(--accent)` with offset
-- Placeholder: `var(--muted)` @ 60% opacity
-- Padding: `px-4 py-3`
-
-**Error state:**
-- Background: `rgba(239, 68, 68, 0.1)` (red tint)
-- Border: `rgba(239, 68, 68, 0.3)`
-- Text: `rgb(248, 113, 113)` (red, #f87171)
-
-**Success state:**
-- Background: `rgba(16, 185, 129, 0.1)` (emerald tint)
-- Border: `rgba(16, 185, 129, 0.3)`
-- Text: `rgb(52, 211, 153)` (emerald, #34d399)
-
-### Cards / Tiles
-
-**Article card:**
-- Border: 1px `var(--card-border)`
-- Background: `linear-gradient(to bottom right, var(--card), var(--card-border))`
-- Border-radius: `rounded-2xl` (16px)
-- Padding: `p-5` or `p-6`
-- Hover: Border transitions to `rgba(139, 92, 246, 0.4)` (accent @ 40%)
-
-### Navigation
-
-**Header nav:**
-- Fixed, top-0, `z-50`
-- Navigation items: Rounded pill buttons, 44px min height (touch target)
-- Active indicator: Subtle background + border @ accent color, opacity 12%
-- Focus: Ring `2px var(--accent)` with offset
-- Glass effect (optional): `.glass-strong` class for backdrop blur
-
-### Footer
-
-**Social links:**
-- Default color: `var(--muted)`
-- Hover/Focus color: `var(--accent)`
-- Icon size: 22px
-- Transition: `hover:scale-110 hover:text-accent`
-
-### Interactive Tiles (About Section)
-
-**Keyboard + Mouse:**
-- `tabIndex={0}` for keyboard access
-- `onMouseEnter` / `onMouseLeave` for mouse hover
-- `onFocus` / `onBlur` for keyboard focus
-- `onKeyDown` for Enter/Space to toggle state
-- `role="button"` for semantics
-- Focus indicator: Ring `2px var(--accent)` with offset
+- **Buttons:** primary is `rounded-md bg-accent text-background`; secondary is an underlined text link.
+- **Inputs:** `rounded-md border-card-border bg-card`, border turns accent on focus. Visible labels, no fake placeholders.
+- **Tiles (About bento):** `rounded-lg border-card-border bg-card`, border goes accent/50 on hover or focus. Keyboard accessible (`tabIndex`, Enter/Space).
+- **Experience:** a list, not cards. Mono date column on the left, role · company, description, tags.
+- **Nav:** solid top bar with a bottom border. Name on the left (hidden on mobile), links on the right, active link underlined in accent.
 
 ## Accessibility
 

@@ -3,7 +3,7 @@ interface Message {
   content: string;
 }
 
-function renderMarkdownLike(text: string) {
+export function renderMarkdownLike(text: string) {
   return text.split('\n').map((line, lineIndex) => {
     const isBullet = line.trim().startsWith('- ');
     const bulletContent = isBullet ? line.trim().slice(2) : line;
@@ -43,14 +43,11 @@ export default function MessageBubble({ message }: { message: Message }) {
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`${isUser ? 'max-w-sm lg:max-w-xl' : 'max-w-lg lg:max-w-3xl'} px-4 py-2 rounded-lg text-sm leading-relaxed ${
-          isUser ? "rounded-br-none" : "rounded-bl-none border"
+        className={`rounded-md px-4 py-2.5 text-sm leading-relaxed ${
+          isUser
+            ? 'max-w-sm bg-accent text-background lg:max-w-xl'
+            : 'max-w-lg border border-card-border bg-background lg:max-w-3xl'
         }`}
-        style={{
-          background: isUser ? "var(--accent)" : "var(--card)",
-          color: isUser ? "white" : "var(--foreground)",
-          borderColor: isUser ? undefined : "var(--card-border)",
-        }}
       >
         <div className="break-words">
           {isUser ? (
